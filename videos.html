@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selected Work · SFH Studio</title>
-<meta name="description" content="Client campaigns and finished films from SFH Studio.">
+<meta name="description" content="Ads, films and stills from SFH Studio.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SFH Studio">
-<meta property="og:title" content="Selected Work · SFH Studio"><meta property="og:description" content="Client campaigns and finished films from SFH Studio.">
+<meta property="og:title" content="Selected Work · SFH Studio"><meta property="og:description" content="Ads, films and stills from SFH Studio.">
 <meta property="og:url" content="https://sfh.studio/videos.html"><meta property="og:image" content="https://sfh.studio/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
@@ -19,7 +19,7 @@
 <div><a href="index.html#work">Work</a><a href="ads.html">Ads</a><a href="fashion.html">Fashion</a><a href="index.html#start">Inquire</a></div></nav>
 <header>
 <h1 class="page-title">Selected work.</h1>
-<p class="lede">Ads, films and stills, client work and our own. Click any film to play it.</p>
+<p class="lede">Ads, films and stills from SFH Studio. Click any film to play it.</p>
 <div class="row"><a class="btn" href="index.html#start">Start a project</a></div>
 </header>
 
@@ -52,10 +52,7 @@ const mail = document.getElementById('mail'); mail.textContent = CONTACT.email; 
 document.documentElement.classList.add('js');
 
 const ADS = [
-  {src:'clients/sos-rolls/doorbell.mp4', poster:'clients/sos-rolls/doorbell-poster.jpg', title:'Doorbell', ar:'9/16', t:'0:20', note:'Client work · SOS Rolls'},
-  {src:'clients/sos-rolls/followed-me-home.mp4', poster:'clients/sos-rolls/followed-me-home-poster.jpg', title:'Followed Me Home', ar:'9/16', t:'0:44', note:'Client work · SOS Rolls'},
   {src:'videos/oven-6.mp4', poster:'videos/oven-6.jpg', title:'Oven 6 (spec commercial)', ar:'4/3', fit:'contain', t:'0:19'},
-  {src:'clients/sos-rolls/lifeguard.mp4', poster:'clients/sos-rolls/lifeguard-poster.jpg', title:'Lifeguard', ar:'9/16', t:'0:05', note:'Client work · SOS Rolls'},
   {src:'reels/after-hours.mp4', poster:'reels/after-hours.jpg', title:'Hours Later', ar:'9/16', t:'0:08', note:'UGC ad'},
   {src:'reels/alpine.mp4', poster:'reels/alpine.jpg', title:'Alpine', ar:'4/3', t:'0:16', note:'Cinematic commercial'},
   {src:'reels/billboard.mp4', poster:'reels/billboard.jpg', title:'Stay For Hours', ar:'9/16', t:'0:22', note:'Your own billboard'},
@@ -80,16 +77,12 @@ const card = (f, i) => `<figure class="vcard rv" style="--d:${(i%4)*70}ms;--ar:$
 document.getElementById('ad').innerHTML = ADS.map(card).join('');
 document.getElementById('film').innerHTML = FILMS.map(card).join('');
 
-// Client stills first, then the lookbook. Tap any still to see it large.
+// Selected lookbook stills. Tap any still to see it large.
 const STILLS = [
-  {src:'clients/sos-rolls/in-the-shot.jpg', title:'In the Shot', note:'Client work · SOS Rolls', alt:'A woman taking a mirror photo at a party with an SOS roll in the foreground'},
-  {src:'clients/sos-rolls/worth-hoarding.jpg', title:'Worth Hoarding', note:'Client work · SOS Rolls', alt:'A woman hugging an armful of SOS rolls in a hallway'},
-  {src:'clients/sos-rolls/monument.jpg', title:'Monument', note:'Client work · SOS Rolls', alt:'A building-sized checkered SOS roll standing in sand dunes'},
   {src:'lookbook/look-03.jpg', note:'Lookbook', alt:'Lookbook still, close portrait in an oxblood leather trench'},
   {src:'lookbook/look-09.jpg', note:'Lookbook', alt:'Lookbook campaign shown as a billboard on a city building'},
   {src:'lookbook/look-01.jpg', note:'Lookbook', alt:'Lookbook still, oxblood leather trench on a red carpet'},
-  {src:'lookbook/look-08.jpg', note:'Lookbook', alt:'Lookbook still, close portrait in a black tee'},
-  {src:'lookbook/look-13.jpg', note:'Lookbook', alt:'Lookbook still, close crop of a black coat with a leather tote and silk scarf'}
+  {src:'lookbook/look-08.jpg', note:'Lookbook', alt:'Lookbook still, close portrait in a black tee'}
 ];
 document.getElementById('still').innerHTML = STILLS.map((p, i) => `<figure class="vcard rv" style="--d:${(i%4)*70}ms"><button type="button" class="szoom" aria-label="View larger: ${esc(p.alt)}"><img src="${esc(p.src)}" loading="lazy" alt="${esc(p.alt)}"></button><figcaption>${p.title ? `<b>${esc(p.title)}</b>` : ''}<span>${esc(p.note)}</span></figcaption></figure>`).join('');
 const zoom = document.getElementById('zoom'), zimg = zoom.querySelector('img');
