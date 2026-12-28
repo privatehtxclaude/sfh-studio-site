@@ -100,11 +100,12 @@
 <p class="lede rv" style="--d:80ms">Tell us what you need and we reply within a day with a quote. New brands can ask for a free sample ad first.</p>
 </div>
 <form id="intake" class="rv" style="--d:140ms">
+<input name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 <input name="name" placeholder="Your name" aria-label="Your name" required>
 <input name="email" type="email" placeholder="Email" aria-label="Email" required>
 <input name="brand" placeholder="Brand / website" aria-label="Brand or website" required>
 <fieldset class="chips"><legend>What do you need?</legend><label><input type="checkbox" name="interest" value="Ads"><span>Ads</span></label><label><input type="checkbox" name="interest" value="Brand film"><span>Brand film</span></label><label><input type="checkbox" name="interest" value="Lookbook or stills"><span>Lookbook or stills</span></label><label><input type="checkbox" name="interest" value="Daily volume"><span>Daily volume</span></label><label><input type="checkbox" name="interest" value="Creative direction"><span>Creative direction</span></label><label><input type="checkbox" name="interest" value="Managed testing"><span>Managed testing</span></label><label><input type="checkbox" name="interest" value="DIY prompt packs"><span>DIY prompt packs</span></label><label><input type="checkbox" name="interest" value="Consulting / coaching"><span>Consulting / coaching</span></label><label><input type="checkbox" name="interest" value="Free sample ad"><span>Free sample ad</span></label></fieldset>
-<select name="style" aria-label="Style"><option value="">Style (optional)</option><option>Shoot a movie</option><option>UGC ad</option><option>Brand story</option><option>Your own billboard</option><option>Fantasy film</option><option>Cinematic commercial</option><option>Up-close talk</option></select>
+<select name="style" aria-label="Style"><option value="">Style (optional)</option><option>Shoot a movie</option><option>UGC ad</option><option>Small business commercial</option><option>Brand story</option><option>Your own billboard</option><option>Fantasy film</option><option>Cinematic commercial</option><option>Up-close talk</option></select>
 <select name="budget" aria-label="Budget"><option value="">Budget (optional)</option><option>Under $500</option><option>$500 to $2,000</option><option>$2,000 to $5,000</option><option>$5,000 and up</option><option>Not sure yet</option></select>
 <select name="timeline" aria-label="Timeline"><option value="">Timeline (optional)</option><option>This week</option><option>Within a month</option><option>One to three months</option><option>No deadline</option></select>
 <textarea name="notes" rows="4" placeholder="What are you selling, and who to?" aria-label="What are you selling, and who to?"></textarea>
@@ -118,7 +119,7 @@
 <div class="f-top">
 <div><h2>Make something worth staying for.</h2><a class="btn" href="#start">Start a project</a></div>
 <div class="f-cols">
-<div class="f-links"><span class="f-col-lbl">Studio</span><span id="mail"></span><a href="ads.html">Ads</a><a href="fashion.html">Fashion</a><a href="terms.html">Terms</a></div>
+<div class="f-links"><span class="f-col-lbl">Studio</span><a id="mail" href="mailto:hello@sfh.studio">hello@sfh.studio</a><a href="ads.html">Ads</a><a href="fashion.html">Fashion</a><a href="terms.html">Terms</a></div>
 <div class="f-links"><span class="f-col-lbl">Follow</span><a class="soc-link" href="https://www.instagram.com/stayforhours" target="_blank" rel="noopener">Instagram</a><a class="soc-link" href="https://www.tiktok.com/@stayforhours" target="_blank" rel="noopener">TikTok</a><a class="soc-link" href="https://x.com/stayforhours" target="_blank" rel="noopener">X</a></div>
 </div>
 </div>
@@ -190,7 +191,7 @@ nowB.addEventListener('click', () => pick(nowB.dataset.style));
 document.title = SITE.name;
 document.querySelectorAll('[data-brand]').forEach(e => e.textContent = SITE.name);
 document.getElementById('yr').textContent = new Date().getFullYear();
-document.getElementById('mail').textContent = SITE.email;
+const mail = document.getElementById('mail'); mail.textContent = SITE.email; mail.href = 'mailto:' + SITE.email;
 
 // one red STAY at a time, on a word that is on screen
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

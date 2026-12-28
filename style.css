@@ -38,6 +38,8 @@ h1.page-title{font-size:clamp(32px,5.6vw,80px);line-height:1;letter-spacing:0;ma
 .btn{display:inline-block;background:var(--bone);color:#0a0a0a;padding:15px 30px;border-radius:0;text-decoration:none;font:500 19px/1.2 'Bodoni Moda',Didot,Georgia,serif;letter-spacing:.04em;border:0;cursor:pointer;transition:background .4s ease,color .4s ease}
 .btn:hover{background:var(--acc);color:#fff}
 .btn:active{opacity:.85}
+.btn:disabled{opacity:.55;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .btn.ghost{background:var(--field2);color:var(--ink)}
 .btn.ghost:hover{background:#333;color:#fff}
 footer .btn{background:#0a0a0a;color:#fff}

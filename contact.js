@@ -12,8 +12,16 @@ const CONTACT = {
   },
   // Sends a form to formAction if set, otherwise opens a mailto draft.
   async submit(form, subject) {
+    if (form.dataset.sending) return;
+    form.dataset.sending = '1';
+    const btn = form.querySelector('button[type="submit"]');
+    const origLabel = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     const data = {};
-    for (const [k, v] of new FormData(form)) data[k] = data[k] ? data[k] + ', ' + v : v;
+    for (const [k, v] of new FormData(form)) {
+      if (k === 'company_url') continue;
+      data[k] = data[k] ? data[k] + ', ' + v : v;
+    }
     const ref = this.ref(); if (ref) data.referrer = ref;
     if (this.formAction) {
       try {
@@ -22,6 +30,8 @@ const CONTACT = {
         if (r.ok) { form.innerHTML = '<p class="lede">Got it. We\'ll be in touch within a day.</p>'; return; }
       } catch (_) {}
     }
+    delete form.dataset.sending;
+    if (btn) { btn.disabled = false; btn.textContent = origLabel; }
     const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n');
     location.href = `mailto:${this.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }

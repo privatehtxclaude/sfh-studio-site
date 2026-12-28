@@ -18,6 +18,11 @@ export default {
     let form;
     try { form = await request.formData(); } catch (_) { return new Response('Bad request', { status: 400 }); }
 
+    // Hidden honeypot field: silently drop bot submissions without tipping them off.
+    if (String(form.get('company_url') || '').trim()) {
+      return Response.json({ ok: true });
+    }
+
     const email = String(form.get('email') || '').trim();
     if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) || email.length > 150) {
       return new Response('Invalid email', { status: 400 });
@@ -26,7 +31,7 @@ export default {
     const subject = headerSafe(form.get('_subject') || 'Site inquiry');
     const lines = [];
     for (const [key, value] of form) {
-      if (key === '_subject' || typeof value !== 'string' || !value) continue;
+      if (key === '_subject' || key === 'company_url' || typeof value !== 'string' || !value) continue;
       lines.push(`${headerSafe(key)}: ${value.slice(0, MAX_FIELD)}`);
     }
 
