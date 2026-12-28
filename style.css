@@ -41,7 +41,7 @@ h1.page-title{font-size:clamp(32px,5.6vw,80px);line-height:1;letter-spacing:0;ma
 .btn.ghost{background:var(--field2);color:var(--ink)}
 .btn.ghost:hover{background:#333;color:#fff}
 footer .btn{background:#0a0a0a;color:#fff}
-footer .btn:hover{background:var(--acc)}
+footer .btn:hover{background:var(--acc);color:#fff}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
 /* sections */
@@ -163,10 +163,14 @@ details p{margin:10px 0 0;color:var(--ink)}
 footer{margin-top:var(--sec);background:var(--bone);color:#0a0a0a;overflow:hidden;position:relative;padding:clamp(48px,7vw,96px) var(--m) 0}
 footer a{text-decoration:none}
 footer a:hover{color:var(--acc)}
-.f-top{display:grid;grid-template-columns:7fr 3fr;gap:32px var(--m);align-items:start}
+.f-top{display:grid;grid-template-columns:7fr 5fr;gap:32px var(--m);align-items:start}
 .f-top h2{max-width:13em;font-size:clamp(30px,5.2vw,80px)}
 .f-top .btn{margin-top:28px}
+.f-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(20px,3vw,32px);align-items:start}
 .f-links{display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:400;letter-spacing:.04em}
+.f-col-lbl{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#555;margin-bottom:2px}
+.f-links .soc-link{display:inline-flex;align-items:center;gap:5px;width:fit-content}
+.f-links .soc-link::after{content:"↗";font-size:12px;opacity:.55}
 .f-legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:clamp(40px,5vw,72px);color:#2b2b2b}
 .f-name{display:block;font:600 21vw/.8 var(--mark);text-transform:uppercase;color:var(--red);white-space:nowrap;margin:max(.1em,24px) 0 0;letter-spacing:-.005em;padding-bottom:.06em}
 .sub-foot{padding:48px 0;color:var(--mut);font-size:14px}
